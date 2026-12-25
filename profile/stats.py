@@ -148,7 +148,7 @@ def trophies(s, c, m):
     for name, key, th, icon in AWARDS:
         n = s[key]; k = sum(n >= t for t in th)
         if k: A.append((name, n, k, th, icon))
-    W = 340 if m else 846; p = 12 if m else 26; cols = 3 if m else max(len(A), 1); rows = -(-len(A) // cols); H = rows * 136 + 46; o = T(W / 2, H - 16, "Each ring fills toward the next tier: bronze, silver, gold", 12, c["mut"], 400, "middle")
+    W = 340 if m else 846; p = 12 if m else 26; cols = 3 if m else max(len(A), 1); rows = -(-len(A) // cols); H = rows * 136 + 28; o = T(W / 2, H - 16, "Each ring fills toward the next tier: bronze, silver, gold", 12, c["mut"], 400, "middle")
     for i, (name, n, k, th, icon) in enumerate(A):
         cw = (W - 2 * p) / cols; x, y = p + (i % cols + .5) * cw, 46 + i // cols * 136; col = c[TIERS[k - 1]]; C = 2 * 3.14159 * 26
         t = 1 if k == 3 else (n - th[k - 1]) / (th[k] - th[k - 1]); t = max(t, .03)

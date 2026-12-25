@@ -27,7 +27,7 @@ I'm a Computer Engineering student in the integrated MBA Tech programme at **NMI
 
 <h2><img src="./profile/panels/h-interests.svg" width="22" height="22" align="center" alt="">&nbsp; Areas of interest</h2>
 
-**Generative AI that can show its sources** comes first: language models paired with retrieval, so an answer can be traced to the document behind it. I follow **computer vision** and **natural language processing** because most real information never arrives in neat rows, and **predictive analytics** and **business intelligence** because a forecast only matters once it changes a decision.
+**Generative AI that can show its sources** comes first: language models paired with retrieval, so an answer can be traced to the document behind it. I follow **computer vision** and **natural language processing** because most real information never arrives in neat rows, and **predictive analytics** and **business intelligence** because a forecast should change a decision.
 
 <h2><img src="./profile/panels/h-work.svg" width="22" height="22" align="center" alt="">&nbsp; Professional experience</h2>
 

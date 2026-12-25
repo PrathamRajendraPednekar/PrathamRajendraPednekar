@@ -71,12 +71,12 @@ for k, l in (("portfolio", "Portfolio"), ("linkedin", "LinkedIn"), ("youtube", "
 save("identity", identity)
 
 # ------------------------------------------------------------------ section icons, one line weight, one ember tone that holds on both themes
-SEC = dict(about="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4.5 21c.5-4 3.500-6 7.500-6s7 2 7.500 6", skills="M8 7l-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14", interests="M12 3v3M12 18v3M3 12h3M18 12h3M12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7", work="M4 8h16v11H4zM9 8V5h6v3M4 13h16",
+SEC = dict(about="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4.5 21c.5-4 3.500-6 7.500-6s7 2 7.500 6", skills="M12 3l9 5-9 5-9-5zM3 12.500l9 5 9-5M3 17l9 5 9-5", build="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9", interests="M12 3v3M12 18v3M3 12h3M18 12h3M12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7", work="M4 8h16v11H4zM9 8V5h6v3M4 13h16",
            education="M12 5L2.500 9.500 12 14l9.500-4.500zM6.500 11.500V16c1.500 1.500 3.500 2.200 5.500 2.200s4-.7 5.500-2.200v-4.500", certs="M12 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12M8.500 14l-1.500 7 5-2.500 5 2.500-1.500-7", stats="M4 20h16M7 20v-6M12 20V6M17 20v-9", trophies="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 4.500 3.500 5M17 6h3c0 3-1 4.500-3.500 5M12 14v4M8.500 20.500h7")
 for k, d in SEC.items(): (OUT / f"h-{k}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24">{stroke(d.replace("500", "5"), "#CF8236", 1.9)}</svg>\n', newline="\n")
 
 # ------------------------------------------------------------------ at a glance
-GL = [("education", "Education", "MBA Tech in Computer Engineering, NMIMS Mumbai, 2024 to 2028", "blue"), ("skills", "What I build", "AI assistants, analytics tools and the web apps around them", "blue"), ("interests", "Exploring", "Retrieval-augmented generation, and better ways to test what a model says", "blue"),
+GL = [("education", "Education", "MBA Tech in Computer Engineering, NMIMS Mumbai, 2024 to 2028", "blue"), ("build", "What I build", "AI assistants, analytics tools and the web apps around them", "blue"), ("interests", "Exploring", "Retrieval-augmented generation, and better ways to test what a model says", "blue"),
       ("dot", "In development", "Beyond Myself, my portfolio, growing into an interactive 3D experience", "amber"), ("stats", "Business side", "Turning forecasts into budget and planning decisions", "amber"), ("certs", "Problems I enjoy", "Messy data, a real decision, and an answer someone can check", "amber")]
 def glance(c, m):
     W = 340 if m else 846; cols = 1 if m else 3; p = 18 if m else 26; cw = (W - 2 * p - (cols - 1) * 30) / cols; o = ""; y = 0; z = 14
@@ -110,7 +110,7 @@ def tools(x0, y, items, w, c):
 SK = [("Programming and databases", "M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14", "Python for applications, automation and data processing. SQL and PostgreSQL for the storage underneath, up to a 37-table schema.", [("python", "Python"), ("sql", "SQL"), ("postgresql", "PostgreSQL")]),
       ("Machine learning", "M4 20c4 0 5-12 8.500-12S16 13 20 4", "Regression and classification models, chosen by cross-validation and tested on held-out data against a simple baseline.", [("scikitlearn", "scikit-learn"), ("tensorflow", "TensorFlow"), ("pytorch", "PyTorch"), ("keras", "Keras")]),
       ("Generative AI and NLP", "M4 5h16v11H11l-5 4v-4H4zM8.500 10.500h.01M12 10.500h.01M15.500 10.500h.01", "Assistants that search first and answer second, with citations checked against the source. Sentiment classifiers for reviews.", [("llm", "LLMs"), ("rag", "RAG"), ("vector", "Vector search"), ("huggingface", "Hugging Face")]),
-      ("Computer vision", "M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 9.200a2.800 2.800 0 1 0 0 5.600 2.800 2.800 0 0 0 0-5.600", "Live camera work: face recognition, hand gestures, and reading a pulse from small colour changes in webcam video.", [("opencv", "OpenCV"), ("numpy", "NumPy"), ("scipy", "SciPy")]),
+      ("Computer vision", "M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 9.200a2.800 2.800 0 1 0 0 5.600 2.800 2.800 0 0 0 0-5.600", "Live camera work: face recognition, hand gestures, and reading a pulse from tiny colour changes in the skin.", [("opencv", "OpenCV"), ("numpy", "NumPy"), ("scipy", "SciPy")]),
       ("Data science and analytics", "M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13M15.500 15.500L21 21M8 12v1M10.500 9v4M13 11v2", "Cleaning and exploring raw data, separating real patterns from chance, and turning them into forecasts.", [("pandas", "pandas"), ("numpy", "NumPy"), ("scipy", "SciPy"), ("scikitlearn", "scikit-learn")]),
       ("Business intelligence", "M4 20h16M7 20v-6M12 20V6M17 20v-9", "Dashboards people can question, such as how a different budget split would change the sales forecast.", [("powerbi", "Power BI"), ("tableau", "Tableau"), ("microsoftexcel", "Excel"), ("matplotlib", "Matplotlib"), ("seaborn", "Seaborn"), ("plotly", "Plotly")]),
       ("Software development", "M3 5h18v14H3zM3 9.500h18M7.500 12.500l-1.500 1.700 1.500 1.700M11.500 16h4", "Taking a model out of the notebook: the API, the interface, the database and the deployment that let someone else use it.", [("fastapi", "FastAPI"), ("react", "React"), ("nextdotjs", "Next.js"), ("html5", "HTML, CSS"), ("streamlit", "Streamlit"), ("git", "Git"), ("github", "GitHub"), ("jupyter", "Jupyter"), ("googlecolab", "Colab")])]
@@ -121,7 +121,7 @@ def skills(c, m):
         if i: o += f'<path stroke="{c["line"]}" d="M0 {y - 21}H{W}"/>'
         for j, (h, ic, t, k) in enumerate(row):
             x = j * (cw + gap); o += at(x, y + 1, .8, stroke(ic.replace("500", "5"), c["amber"] if (i + j) % 2 else c["blue"], 2)) + T(x + 30, y + 16, h, 16, c["ink"], 600)
-            g, e = para(x + 30, y + 41, t, 14, c["body"], w - 30, 21); o += g; g, e = tools(x + 30, e + 31, k, w - 28, c); o += g; ends.append(e)
+            g, e = para(x + 30, y + 41, t, 14, c["body"], w - (38 if m else 30), 21); o += g; g, e = tools(x + 30, e + 31, k, w - (44 if m else 28), c); o += g; ends.append(e)
         y = max(ends) + 44; i += len(row)
     return svg(W, y - 34, "Technical expertise. " + " ".join(f"{h}: {t} Tools: {', '.join(l for _, l in k)}." for h, _, t, k in SK), o)
 save("skills", skills)
@@ -140,7 +140,7 @@ def rail(entries, label):
                 o += f'<circle cx="{tx + 3}" cy="{y + 6.5}" r="1.8" fill="{c["mut"]}"/>'; g, e = para(tx + 15, y + 11, t, 14, c["body"], w - 15, 21); o += g; y = e + 14
             if k: g, y = tools(tx, y + 20, k, w, c); o += g
             y += 36 if pts else 18
-        H = y - (24 if entries[-1][3] else 14); line = f'<path stroke="{c["edge"]}" stroke-width="1.5" d="M{rx} {dots[0]}V{H - 4 if entries[-1][3] else dots[-1]}"/>'
+        H = y - (24 if entries[-1][3] else 25); line = f'<path stroke="{c["edge"]}" stroke-width="1.5" d="M{rx} {dots[0]}V{H - 4 if entries[-1][3] else dots[-1]}"/>'
         for n, d in enumerate(dots): line += f'<circle cx="{rx}" cy="{d}" r="5" fill="{"#0D1117" if c is DARK else "#FFFFFF"}" stroke="{c["blue"] if n else c["amber"]}" stroke-width="2"/>'
         return svg(W, H, label + " " + " ".join(f"{r}, {o_}, {w_}. {' '.join(p)}{' Skills: ' + ', '.join(l for _, l in k) + '.' if k else ''}" for w_, r, o_, p, k in entries), line + o)
     return f
