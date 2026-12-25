@@ -44,7 +44,7 @@ def identity(c, m):
         u = r.random() ** 1.7; x = cx + r.gauss(0, 1) * span * (.42 + .75 * u); y = ly - 2 - u * 38
         if 0 < x < W: o += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r.uniform(.5, 1.15):.2f}" fill="{c["blue"] if x < cx - span * .25 else c["amber"] if x > cx + span * .25 else c["mut"]}" opacity="{(1 - u) * .75 + .08:.2f}"/>'
     o = f'<defs><linearGradient id="g"><stop offset="0" stop-color="{c["blue"]}" stop-opacity="0"/><stop offset=".3" stop-color="{c["blue"]}"/><stop offset=".7" stop-color="{c["amber"]}"/><stop offset="1" stop-color="{c["amber"]}" stop-opacity="0"/></linearGradient></defs>{o}<rect x="{cx - span}" y="{ly}" width="{span * 2}" height="1.2" fill="url(#g)"/>'
-    say = ["When Curiosity Meets Intelligence,", "Then Imagination Becomes Reality."]; lines = say if m else [" ".join(say)]; z = 17.5 if m else 24; y = 74 if m else 82
+    say = ["When Curiosity Meets Intelligence,", "Imagination Becomes Reality."]; lines = say if m else [" ".join(say)]; z = 17.5 if m else 24; y = 74 if m else 82
     for i, l in enumerate(lines): o += f'<path fill="{c["ink"]}" d="{H6.d(l, cx - H6.w(l, z, -.01) / 2, y + i * 26, z, -.01)}"/>'
     F = ["AI and Machine Learning", "Data Science", "Software Engineering"]; z = 13.5 if m else 15; rows = [F[:1], F[1:]] if m else [F]; y = 124 if m else 112
     for i, R in enumerate(rows):
@@ -52,7 +52,7 @@ def identity(c, m):
         for j, t in enumerate(R):
             if j: o += f'<circle cx="{x - g / 2:.1f}" cy="{y + i * 20 - 4.6}" r="1.7" fill="{c["amber"]}"/>'
             o += f'<path fill="{c["mut"]}" d="{H5.d(t, x, y + i * 20, z, .005)}"/>'; x += H5.w(t, z, .005) + g
-    return svg(W, H, "When Curiosity Meets Intelligence, Then Imagination Becomes Reality. AI and Machine Learning, Data Science, Software Engineering.", o)
+    return svg(W, H, "When Curiosity Meets Intelligence, Imagination Becomes Reality. AI and Machine Learning, Data Science, Software Engineering.", o)
 
 
 # ------------------------------------------------------------------ contact pills

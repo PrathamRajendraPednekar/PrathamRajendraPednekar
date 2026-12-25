@@ -5,7 +5,7 @@
 </picture>
 
 <div align="center">
-<a href="#about-me"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./profile/panels/identity-mobile-light.svg"><source media="(max-width: 600px)" srcset="./profile/panels/identity-mobile.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/panels/identity-light.svg"><img src="./profile/panels/identity.svg" alt="When Curiosity Meets Intelligence, Then Imagination Becomes Reality. AI and Machine Learning, Data Science, Software Engineering." width="100%"></picture></a>
+<a href="#about-me"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./profile/panels/identity-mobile-light.svg"><source media="(max-width: 600px)" srcset="./profile/panels/identity-mobile.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/panels/identity-light.svg"><img src="./profile/panels/identity.svg" alt="When Curiosity Meets Intelligence, Imagination Becomes Reality. AI and Machine Learning, Data Science, Software Engineering." width="100%"></picture></a>
 </div>
 
 <p align="center">
