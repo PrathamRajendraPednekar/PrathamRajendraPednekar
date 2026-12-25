@@ -88,7 +88,7 @@ def card(w, h, c, label, body): return f'<svg xmlns="http://www.w3.org/2000/svg"
 def activity(s, c, m):
     W, H = (400, 470) if m else (840, 316); p = 20 if m else 28; o = ""
     year = sum(n for _, n in s["weeks"])
-    o += T(p, 38, "Contributions, last 12 months", 16, c["ink"], 600) + T(W - p, 38, f"{year:,}", 16, c["blue"], 600, "end")
+    o += T(p, 38, "Contributions, last 12 months", 16, c["ink"], 600) + T(W - p if m else 560, 38, f"{year:,}", 16, c["blue"], 600, "end")
     x0, x1, base, top = p, (W - p if m else 560), 190, 66; step = (x1 - x0) / 53; mx = max(max(n for _, n in s["weeks"]), 1); prev = None
     peak = max(range(53), key=lambda i: s["weeks"][i][1])
     for i, (d, n) in enumerate(s["weeks"]):

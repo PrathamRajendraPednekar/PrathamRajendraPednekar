@@ -16,8 +16,6 @@ for n, label, icon, col in (("linkedin", "LinkedIn", "linkedin", "#4C9BE8"), ("y
 # ---- technology marks: mid-tones that hold on white and on GitHub dark
 TECH = dict(python="#4B8BBE", postgresql="#5B83E8", scikitlearn="#F7931E", tensorflow="#FF7A1A", pytorch="#EE4C2C", keras="#E5484D", huggingface="#E0A100", opencv="#8B74F5", numpy="#3FA3CF", pandas="#D6409F",
             scipy="#6E94E0", plotly="#7A88F0", fastapi="#10A597", react="#2BA9CF", nextdotjs="#8B949E", git="#F05032", github="#8B949E", jupyter="#F37626", googlecolab="#EBA000", streamlit="#FF4B4B", powerbi="#D9A300", tableau="#5B8DC9", microsoftexcel="#2E9E62", html5="#E8653A")
-for n, c in TECH.items():
-    put(n, f'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="{c}" d="{mark(n)}"/></svg>')
 LINE = {"ml-dot": ("#7A9CFF", "M4 20c4 0 5-12 8.5-12S16 13 20 4"),
         "ux": ("#D6409F", "M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21c0-4.5 3.500-7 8-7s8 2.5 8 7"), "wire": ("#D6409F", "M3 4h18v16H3zM3 9h18M9 9v11"), "proto": ("#D6409F", "M5 3l14 9-6 1.5L10 20z"), **dict(  # things with no brand mark of their own
     sql=("#5B83E8", "M4 6c0-2 3.6-3 8-3s8 1 8 3-3.6 3-8 3-8-1-8-3zM4 6v12c0 2 3.6 3 8 3s8-1 8-3V6M4 12c0 2 3.6 3 8 3s8-1 8-3"),
@@ -26,8 +24,38 @@ LINE = {"ml-dot": ("#7A9CFF", "M4 20c4 0 5-12 8.5-12S16 13 20 4"),
     vector=("#A371F7", "M5 19L18 6M18 6h-6M18 6v6M5 19h15M5 19V4"),
     matplotlib=("#3FA3CF", "M12 2.800a9.2 9.2 0 1 0 0 18.4 9.2 9.2 0 0 0 0-18.400M12 12V2.800M12 12l7.9 4.600M12 12L5 18"),
     seaborn=("#5AA6A6", "M3 20h18M4 17c3 0 3.5-11 6.5-11S13 17 16 17M9 17c3 0 3.5-7 6-7s3 7 5.5 7"))}
-for n, (c, d) in LINE.items():
-    put(n, f'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="{d}"/></svg>')
+
+# ---- one strip per skill group, so a mark never parts from its name when the line wraps
+STRIPS = dict(
+    data=[("python", "Python"), ("sql", "SQL"), ("postgresql", "PostgreSQL")],
+    ml=[("scikitlearn", "scikit-learn"), ("tensorflow", "TensorFlow"), ("pytorch", "PyTorch"), ("keras", "Keras")],
+    genai=[("llm", "LLMs"), ("rag", "RAG"), ("huggingface", "Hugging Face"), ("vector", "Vector search")],
+    vision=[("opencv", "OpenCV"), ("numpy", "NumPy"), ("scipy", "SciPy")],
+    science=[("pandas", "pandas"), ("numpy", "NumPy"), ("scipy", "SciPy"), ("scikitlearn", "scikit-learn")],
+    bi=[("powerbi", "Power BI"), ("tableau", "Tableau"), ("microsoftexcel", "Excel"), ("matplotlib", "Matplotlib"), ("seaborn", "Seaborn"), ("plotly", "Plotly")],
+    software=[("fastapi", "FastAPI"), ("react", "React"), ("nextdotjs", "Next.js"), ("html5", "HTML, CSS"), ("streamlit", "Streamlit"), ("git", "Git"), ("github", "GitHub"), ("jupyter", "Jupyter"), ("googlecolab", "Colab")],
+    kenmark=[("ml-dot", "AI and ML"), ("nextdotjs", "Next.js"), ("llm", "AI tools")],
+    nsmedia=[("ux", "User research"), ("wire", "Wireframing"), ("proto", "Prototyping")])
+WIDE = {**dict.fromkeys("mwMWGOQ", 12), **dict.fromkeys("iljtfrI.,-", 5)}
+width = lambda t: sum(WIDE.get(ch, 8.3) for ch in t)
+
+
+def strip(items, ink, mobile):
+    limit, gap, x, y, o, far = 208 if mobile else 716, 14 if mobile else 20, 0, 0, "", 0
+    for n, label in items:
+        w = 21 + width(label)
+        if x and x + w > limit:
+            x, y = 0, y + 26
+        g = f'<path fill="{TECH[n]}" d="{mark(n)}"/>' if n in TECH else f'<path fill="none" stroke="{LINE[n][0]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="{LINE[n][1]}"/>'
+        o += f'<g transform="translate({x:.1f} {y + 3}) scale(.667)">{g}</g><text x="{x + 21:.1f}" y="{y + 16}" fill="{ink}">{label}</text>'
+        far = max(far, x + w); x += w + gap
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{far:.0f}" height="{y + 22}" viewBox="0 0 {far:.0f} {y + 22}" role="img" aria-label="{", ".join(l for _, l in items)}" font-family="{FONT}" font-size="14">{o}</svg>'
+
+
+for n, items in STRIPS.items():
+    for m in (False, True):
+        for ink, tail in (("#E6EDF3", ""), ("#1F2328", "-light")):
+            put(f"tech-{n}{'-mobile' if m else ''}{tail}", strip(items, ink, m))
 
 # ---- category tiles: the header's blue-to-ember current, one step per row
 CAT = [("data", "#58A6FF", "M8.5 9L4 14l4.5 5M19.5 9l4.5 5-4.5 5M16 6.500l-4 15"),
