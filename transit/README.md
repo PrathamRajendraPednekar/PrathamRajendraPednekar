@@ -12,6 +12,6 @@ The graphics on my profile, and the code that draws them.
 | `render_blackhole.py` | light paths in a Schwarzschild spacetime | the same |
 | `build_glyphs.py` | `glyphs.json`, outlined type | fontTools and Archivo |
 
-Images on GitHub cannot run scripts or load fonts, so motion is CSS and SMIL, and all lettering is outlined. Everything holds still when the system asks for reduced motion.
+Images on GitHub cannot run scripts or load fonts, so motion is CSS and SMIL, and all lettering is outlined. Every animation has a `-still` twin, served when the system asks for reduced motion.
 
 **Credits.** Saturn and Jupiter textures: [Solar System Scope](https://www.solarsystemscope.com/textures/), CC BY 4.0, colour graded and re-projected. Typeface: [Archivo](https://github.com/Omnibus-Type/Archivo), SIL Open Font License 1.1. The PP-01 spacecraft is my own model.

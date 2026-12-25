@@ -35,3 +35,18 @@ def ramp(x, stops):
     xs = [s[0] for s in stops]
     c = np.array([[int(s[1][i:i + 2], 16) for i in (1, 3, 5)] for s in stops], float)
     return np.stack([np.interp(x, xs, c[:, k]) for k in range(3)], -1)
+
+
+def save_loop(frames, path, fps, quality):
+    """Animated WebP with rounded corners. Every frame is encoded whole: partial frames leave blocky ghosts."""
+    from PIL import Image, ImageDraw
+    w, h = frames[0].size
+    m = Image.new("L", (w * 4, h * 4), 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, w * 4 - 1, h * 4 - 1), 30, fill=255)
+    m = m.resize((w, h), Image.LANCZOS)
+    out = [f.convert("RGBA") for f in frames]
+    for f in out:
+        f.putalpha(m)
+    ms = [round((i + 1) * 1000 / fps) - round(i * 1000 / fps) for i in range(len(out))]
+    out[0].save(path, save_all=True, append_images=out[1:], duration=ms, loop=0, quality=quality, alpha_quality=100, method=4, kmin=0, kmax=1)
+    return out

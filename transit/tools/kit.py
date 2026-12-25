@@ -1,5 +1,5 @@
 """Shared vocabulary for every Transit graphic: colour, outlined type, stars, SVG shell. Stdlib only."""
-import base64, json, math, pathlib, random
+import base64, json, math, pathlib, random, re
 
 HERE = pathlib.Path(__file__).parent
 ASSETS = HERE.parent / "assets"
@@ -99,7 +99,15 @@ def svg(w, h, label, body, css="", defs="", still="", bg=VOID, radius=10):
             f'<g clip-path="url(#frame)">' + (f'<rect width="{w}" height="{h}" fill="{bg}"/>' if bg else "") + body + "</g></svg>")
 
 
+def freeze(s):
+    """A motionless twin. Browsers may not pass the reduced-motion setting into an SVG used as an image."""
+    s = re.sub(r"@media \(prefers-reduced-motion:reduce\)\{(.*?)\}</style>", r"\1</style>", s, flags=re.S)
+    s = re.sub(r'<image [^>]*class="s[1-9]"/>', "", s)              # one Sun frame is enough
+    return re.sub(r"<animateMotion[^>]*/>", "", s)
+
+
 def save(name, s):
     ASSETS.mkdir(exist_ok=True)
-    (ASSETS / name).write_text(s, encoding="utf-8", newline="\n")
+    for n, t in ((name, s), (name.replace(".svg", "-still.svg"), freeze(s))):
+        (ASSETS / n).write_text(t, encoding="utf-8", newline="\n")
     print(f"{name}: {len(s) / 1024:.0f} KB")

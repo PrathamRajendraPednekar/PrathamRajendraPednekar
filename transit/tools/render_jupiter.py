@@ -5,7 +5,7 @@ import sys
 from multiprocessing import Pool
 import numpy as np
 from PIL import Image
-from noise import smooth
+from noise import save_loop, smooth
 
 W, H, SS, R = 900, 380, 2, 168.0
 CX, CY = 590.0, 190.0
@@ -104,9 +104,7 @@ def frame(k):
 
 if __name__ == "__main__":
     out = sys.argv[2]
-    with Pool(4, init) as p:
+    with Pool(8, init) as p:
         fr = [Image.fromarray(a) for a in p.imap(frame, range(N), chunksize=6)]
-    fr[N // 5].save(f"{out}/jupiter.png")
+    fr = save_loop(fr, f"{out}/jupiter.webp", 12.5, 45)
     fr[N // 5].save(f"{out}/jupiter-still.webp", quality=80, method=6)
-    ms = [round((i + 1) * 80) - round(i * 80) for i in range(N)]
-    fr[0].save(f"{out}/jupiter.webp", save_all=True, append_images=fr[1:], duration=ms, loop=0, quality=48, method=4, minimize_size=False, kmax=60, kmin=30)

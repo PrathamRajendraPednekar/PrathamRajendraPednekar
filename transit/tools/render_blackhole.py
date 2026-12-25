@@ -8,7 +8,7 @@ from multiprocessing import Pool
 import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter
-from noise import fbm, ramp, smooth, vnoise
+from noise import fbm, ramp, save_loop, smooth, vnoise
 
 W, H, SS = 900, 460, 1.5
 w, h = int(W * SS), int(H * SS)
@@ -115,15 +115,13 @@ def disc(k):
 if __name__ == "__main__":
     out = sys.argv[1]
     step = h // 24 + 1
-    with Pool(4) as p:
+    with Pool(8) as p:
         parts = p.map(trace, [(a, min(a + step, h)) for a in range(0, h, step)], chunksize=1)
     hits = np.concatenate([a[0] for a in parts], 1)
     state = np.concatenate([a[3] for a in parts])
     tmp = f"{out}/_bh.npz"
     np.savez(tmp, hits=hits, hz=np.concatenate([a[1] for a in parts]), sky=sky(np.concatenate([a[2] for a in parts]), state))
-    with Pool(4, init, (tmp,)) as p:
+    with Pool(8, init, (tmp,)) as p:
         fr = [Image.fromarray(a) for a in p.imap(disc, range(N))]
-    fr[0].save(f"{out}/blackhole.png")
+    fr = save_loop(fr, f"{out}/blackhole.webp", 12, 45)
     fr[0].save(f"{out}/blackhole-still.webp", quality=82, method=6)
-    ms = [round((i + 1) * 1000 / 12) - round(i * 1000 / 12) for i in range(N)]
-    fr[0].save(f"{out}/blackhole.webp", save_all=True, append_images=fr[1:], duration=ms, loop=0, quality=50, method=4, kmin=30, kmax=60)
