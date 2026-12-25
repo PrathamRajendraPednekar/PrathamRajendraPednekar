@@ -1,7 +1,7 @@
 """Draws the static parts of the README: identity line, contact pills, section icons and text panels.
 Run once after editing the words below. usage: python build_panels.py <simple-icons folder> <HankenGrotesk variable ttf>
 Brand marks: Simple Icons (CC0). Display type: Hanken Grotesk (OFL), outlined, the same face as the header."""
-import re, sys, pathlib, random
+import math, re, sys, pathlib, random
 from PIL import ImageFont
 from ty import Face
 
@@ -44,7 +44,7 @@ def identity(c, m):
         u = r.random() ** 1.7; x = cx + r.gauss(0, 1) * span * (.42 + .75 * u); y = ly - 2 - u * 38
         if 0 < x < W: o += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r.uniform(.5, 1.15):.2f}" fill="{c["blue"] if x < cx - span * .25 else c["amber"] if x > cx + span * .25 else c["mut"]}" opacity="{(1 - u) * .75 + .08:.2f}"/>'
     o = f'<defs><linearGradient id="g"><stop offset="0" stop-color="{c["blue"]}" stop-opacity="0"/><stop offset=".3" stop-color="{c["blue"]}"/><stop offset=".7" stop-color="{c["amber"]}"/><stop offset="1" stop-color="{c["amber"]}" stop-opacity="0"/></linearGradient></defs>{o}<rect x="{cx - span}" y="{ly}" width="{span * 2}" height="1.2" fill="url(#g)"/>'
-    say = ["Where Curiosity Meets Intelligence", "and Imagination Becomes Reality."]; lines = say if m else [" ".join(say)]; z = 18 if m else 24; y = 74 if m else 82
+    say = ["Where Curiosity Inspires Ideas", "and Intelligence Brings Them to Life."]; lines = say if m else [" ".join(say)]; z = 17.5 if m else 24; y = 74 if m else 82
     for i, l in enumerate(lines): o += f'<path fill="{c["ink"]}" d="{H6.d(l, cx - H6.w(l, z, -.01) / 2, y + i * 26, z, -.01)}"/>'
     F = ["AI and Machine Learning", "Data Science", "Software Engineering"]; z = 13.5 if m else 15; rows = [F[:1], F[1:]] if m else [F]; y = 124 if m else 112
     for i, R in enumerate(rows):
@@ -52,7 +52,7 @@ def identity(c, m):
         for j, t in enumerate(R):
             if j: o += f'<circle cx="{x - g / 2:.1f}" cy="{y + i * 20 - 4.6}" r="1.7" fill="{c["amber"]}"/>'
             o += f'<path fill="{c["mut"]}" d="{H5.d(t, x, y + i * 20, z, .005)}"/>'; x += H5.w(t, z, .005) + g
-    return svg(W, H, "Where Curiosity Meets Intelligence and Imagination Becomes Reality. AI and Machine Learning, Data Science, Software Engineering.", o)
+    return svg(W, H, "Where Curiosity Inspires Ideas and Intelligence Brings Them to Life. AI and Machine Learning, Data Science, Software Engineering.", o)
 
 
 # ------------------------------------------------------------------ contact pills
@@ -62,7 +62,7 @@ def pill(label, kind):
         z, h = 13.5, 32; w = H6.w(label, z); first = kind == "portfolio"; W = round(12 + 14 + 7 + w + 14 + (13 if first else 0)); ink = c["on"] if first else c["ink"]; dark = c is DARK
         g = f'<rect x=".5" y=".5" width="{W - 1}" height="{h - 1}" rx="15.5" fill="{c["amber"] if first else c["pill"]}" stroke="{c["amber"] if first else c["edge"]}"/>'
         icon = {"linkedin": f'<path fill="{"#6CA8EE" if dark else "#0A66C2"}" d="{mark("linkedin")}"/>', "youtube": f'<path fill="{"#F2736B" if dark else "#D9251C"}" d="{mark("youtube")}"/>',
-                "email": stroke(MAIL, c["violet"], 2.1), "resume": stroke("M6 2.8h8.500l4.500 4.500v14H6zM14 3v5h5M9.500 12.500h5.500M9.500 16.500h5.500".replace("500", "5"), c["blue"], 2.1), "portfolio": stroke("M12 2.800a9.200 9.200 0 1 0 0 18.400 9.200 9.200 0 0 0 0-18.400M3 12h18M12 2.800c4.800 5.200 4.800 13.200 0 18.400M12 2.800c-4.800 5.200-4.800 13.200 0 18.400".replace("00", ""), ink, 2)}[kind]
+                "email": stroke(MAIL, c["violet"], 2.1), "resume": stroke("M6 2.8h8.500l4.500 4.500v14H6zM14 3v5h5M9.500 12.500h5.500M9.500 16.500h5.500".replace("500", "5"), c["blue"], 2.1), "demo": stroke("M7 4.5l12 7.5-12 7.5z", c["amber"], 2.1), "portfolio": stroke("M12 2.800a9.200 9.200 0 1 0 0 18.400 9.200 9.200 0 0 0 0-18.400M3 12h18M12 2.800c4.800 5.200 4.800 13.200 0 18.400M12 2.800c-4.800 5.200-4.800 13.200 0 18.400".replace("00", ""), ink, 2)}[kind]
         g += at(12, 9, .583, icon) + f'<path fill="{ink}" d="{H6.d(label, 33, 20.7, z)}"/>'
         if first: g += stroke(f"M{33 + w + 7:.1f} 19.5l6-6M{33 + w + 8:.1f} 13.5h5v5", ink, 1.6)
         return svg(W, h, label, g)
@@ -71,7 +71,7 @@ for k, l in (("portfolio", "Portfolio"), ("resume", "Resume"), ("linkedin", "Lin
 save("identity", identity)
 
 # ------------------------------------------------------------------ section icons, one line weight, one ember tone that holds on both themes
-SEC = dict(about="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4.5 21c.5-4 3.500-6 7.500-6s7 2 7.500 6", skills="M12 3l9 5-9 5-9-5zM3 12.500l9 5 9-5M3 17l9 5 9-5", build="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9", interests="M12 3v3M12 18v3M3 12h3M18 12h3M12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7", work="M4 8h16v11H4zM9 8V5h6v3M4 13h16",
+SEC = dict(projects="M12 3l2.700 5.600 6.100.8-4.500 4.300 1.100 6.100L12 16.900 6.600 19.800l1.100-6.100L3.200 9.400l6.100-.8z".replace("00", ""), about="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4.5 21c.5-4 3.500-6 7.500-6s7 2 7.500 6", skills="M12 3l9 5-9 5-9-5zM3 12.500l9 5 9-5M3 17l9 5 9-5", build="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9", interests="M12 3v3M12 18v3M3 12h3M18 12h3M12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7", work="M4 8h16v11H4zM9 8V5h6v3M4 13h16",
            education="M12 5L2.500 9.500 12 14l9.500-4.500zM6.500 11.500V16c1.500 1.500 3.500 2.200 5.500 2.200s4-.7 5.500-2.200v-4.500", certs="M12 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12M8.500 14l-1.500 7 5-2.500 5 2.500-1.500-7", stats="M4 20h16M7 20v-6M12 20V6M17 20v-9", trophies="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 4.500 3.500 5M17 6h3c0 3-1 4.500-3.500 5M12 14v4M8.500 20.500h7")
 for k, d in SEC.items(): (OUT / f"h-{k}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24">{stroke(d.replace("500", "5"), "#CF8236", 1.9)}</svg>\n', newline="\n")
 
@@ -93,58 +93,37 @@ def glance(c, m):
     return svg(W, H, "At a glance. " + " ".join(f"{h}: {t}." for _, h, t, _ in GL), f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1:.0f}" rx="12" fill="{c["card"]}" stroke="{c["line"]}"/>' + o)
 save("glance", glance)
 
-# ------------------------------------------------------------------ technology marks
-TECH = dict(python="#4B8BBE", postgresql="#5B83E8", scikitlearn="#F7931E", tensorflow="#FF7A1A", pytorch="#EE4C2C", keras="#E5484D", huggingface="#E0A100", opencv="#8B74F5", numpy="#3FA3CF", pandas="#D6409F", scipy="#6E94E0", plotly="#7A88F0", fastapi="#10A597", react="#2BA9CF", nextdotjs="#8B949E", git="#F05032",
-            github="#8B949E", jupyter="#F37626", googlecolab="#EBA000", streamlit="#FF4B4B", powerbi="#D9A300", tableau="#5B8DC9", microsoftexcel="#2E9E62", html5="#E8653A", figma="#E8653A", adobephotoshop="#3FA3E8")
-LINE = dict(sql=("blue", "M4 6c0-2 3.600-3 8-3s8 1 8 3-3.600 3-8 3-8-1-8-3zM4 6v12c0 2 3.600 3 8 3s8-1 8-3V6M4 12c0 2 3.600 3 8 3s8-1 8-3"), llm=("violet", "M4 5h16v11H11l-5 4v-4H4zM8.500 9h7M8.500 12.300h4.500"), rag=("violet", "M14 3H5v18h7M14 3l5 5v3M14 3v5h5M17 14a3.200 3.200 0 1 0 0 6.400A3.200 3.200 0 0 0 17 14zM19.400 19.600L22 22"),
-            vector=("violet", "M5 19L18 6M18 6h-6M18 6v6M5 19h15M5 19V4"), matplotlib=("blue", "M12 2.800a9.200 9.200 0 1 0 0 18.400 9.200 9.200 0 0 0 0-18.400M12 12V2.800M12 12l7.900 4.600M12 12L5 18"), seaborn=("blue", "M3 20h18M4 17c3 0 3.500-11 6.500-11S13 17 16 17"), ai=("blue", "M4 20c4 0 5-12 8.500-12S16 13 20 4"), wire=("violet", "M3 4h18v16H3zM3 9h18M9 9v11"))
-def tools(x0, y, items, w, c):
-    x, o = x0, ""
-    for n, l in items:
-        q = 19 + wid(l, 13)
-        if x > x0 and x + q > x0 + w: x, y = x0, y + 23
-        g = f'<path fill="{TECH[n]}" d="{mark(n)}"/>' if n in TECH else stroke(LINE[n][1], c[LINE[n][0]], 2)
-        o += at(x, y - 11.5, .583, g) + T(x + 19, y, l, 13, c["ink"]); x += q + 15
-    return o, y
+# ------------------------------------------------------------------ skill group icons
+for k, d in dict(genai="M4 5h16v11H11l-5 4v-4H4zM8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01", ml="M4 20c4 0 5-12 8.5-12S16 13 20 4", data="M4 6c0-2 3.6-3 8-3s8 1 8 3-3.6 3-8 3-8-1-8-3zM4 6v12c0 2 3.6 3 8 3s8-1 8-3V6M4 12c0 2 3.6 3 8 3s8-1 8-3", code="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14").items():
+    (OUT / f"s-{k}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">{stroke(d, "#CF8236", 2)}</svg>\n', newline="\n")
 
-SK = [("Programming and databases", "M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14", "Python for applications, automation and data processing. SQL and PostgreSQL for the storage underneath, up to a 37-table schema.", [("python", "Python"), ("sql", "SQL"), ("postgresql", "PostgreSQL")]),
-      ("Machine learning", "M4 20c4 0 5-12 8.500-12S16 13 20 4", "Regression and classification models, chosen by cross-validation and tested on held-out data against a simple baseline.", [("scikitlearn", "scikit-learn"), ("tensorflow", "TensorFlow"), ("pytorch", "PyTorch"), ("keras", "Keras")]),
-      ("Generative AI and NLP", "M4 5h16v11H11l-5 4v-4H4zM8.500 10.500h.01M12 10.500h.01M15.500 10.500h.01", "Assistants that search first and answer second, with citations checked against the source. Sentiment classifiers for reviews.", [("llm", "LLMs"), ("rag", "RAG"), ("vector", "Vector search"), ("huggingface", "Hugging Face")]),
-      ("Computer vision", "M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 9.200a2.800 2.800 0 1 0 0 5.600 2.800 2.800 0 0 0 0-5.600", "Live camera work: face recognition, hand gestures, and reading a pulse from tiny colour changes in the skin.", [("opencv", "OpenCV"), ("numpy", "NumPy"), ("scipy", "SciPy")]),
-      ("Data science and analytics", "M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13M15.500 15.500L21 21M8 12v1M10.500 9v4M13 11v2", "Cleaning and exploring raw data, separating real patterns from chance, and turning them into forecasts.", [("pandas", "pandas"), ("numpy", "NumPy"), ("scipy", "SciPy"), ("scikitlearn", "scikit-learn")]),
-      ("Business intelligence", "M4 20h16M7 20v-6M12 20V6M17 20v-9", "Dashboards people can question, such as how a different budget split would change the sales forecast.", [("powerbi", "Power BI"), ("tableau", "Tableau"), ("microsoftexcel", "Excel"), ("matplotlib", "Matplotlib"), ("seaborn", "Seaborn"), ("plotly", "Plotly")]),
-      ("Software development", "M3 5h18v14H3zM3 9.500h18M7.500 12.500l-1.500 1.700 1.500 1.700M11.500 16h4", "Taking a model out of the notebook: the API, the interface, the database and the deployment that let someone else use it.", [("fastapi", "FastAPI"), ("react", "React"), ("nextdotjs", "Next.js"), ("html5", "HTML, CSS"), ("streamlit", "Streamlit"), ("git", "Git"), ("github", "GitHub"), ("jupyter", "Jupyter"), ("googlecolab", "Colab")])]
-def skills(c, m):
-    W = 340 if m else 846; gap = 54; cw = W if m else (W - gap) / 2; y = 8; o = ""; i = 0
-    while i < len(SK):
-        row = SK[i:i + (1 if m or i == 6 else 2)]; ends = []; w = W if len(row) == 1 else cw
-        if i: o += f'<path stroke="{c["line"]}" d="M0 {y - 21}H{W}"/>'
-        for j, (h, ic, t, k) in enumerate(row):
-            x = j * (cw + gap); o += at(x, y + 1, .8, stroke(ic.replace("500", "5"), c["amber"] if (i + j) % 2 else c["blue"], 2)) + T(x + 30, y + 16, h, 16, c["ink"], 600)
-            g, e = para(x + 30, y + 41, t, 14, c["body"], w - (38 if m else 30), 21); o += g; g, e = tools(x + 30, e + 31, k, w - (44 if m else 28), c); o += g; ends.append(e)
-        y = max(ends) + 44; i += len(row)
-    return svg(W, y - 34, "Technical expertise. " + " ".join(f"{h}: {t} Tools: {', '.join(l for _, l in k)}." for h, _, t, k in SK), o)
-save("skills", skills)
 
-# ------------------------------------------------------------------ experience and education, on one rail
-def rail(entries, label):
-    def f(c, m):
-        W = 340 if m else 846; tx = 26 if m else 186; rx = 6 if m else 158; w = W - tx - 6; y = 14; o = ""; dots = []
-        for when, role, org, pts, k in entries:
-            dots.append(y); 
-            if m: o += T(tx, y + 5, when, 13, c["mut"]); y += 24
-            else: o += T(0, y + 5, when, 13.5, c["mut"])
-            for l in wrap(role, 17.2, w): o += T(tx, y + 6, l, 16, c["ink"], 600); y += 22
-            o += T(tx, y + 6, org, 14, c["amber"]); y += 22
-            for t in pts:
-                o += f'<circle cx="{tx + 3}" cy="{y + 6.5}" r="1.8" fill="{c["mut"]}"/>'; g, e = para(tx + 15, y + 11, t, 14, c["body"], w - 15, 21); o += g; y = e + 14
-            if k: g, y = tools(tx, y + 20, k, w, c); o += g
-            y += 36 if pts else 18
-        H = y - (24 if entries[-1][3] else 25); line = f'<path stroke="{c["edge"]}" stroke-width="1.5" d="M{rx} {dots[0]}V{H - 4 if entries[-1][3] else dots[-1]}"/>'
-        for n, d in enumerate(dots): line += f'<circle cx="{rx}" cy="{d}" r="5" fill="{"#0D1117" if c is DARK else "#FFFFFF"}" stroke="{c["blue"] if n else c["amber"]}" stroke-width="2"/>'
-        return svg(W, H, label + " " + " ".join(f"{r}, {o_}, {w_}. {' '.join(p)}{' Skills: ' + ', '.join(l for _, l in k) + '.' if k else ''}" for w_, r, o_, p, k in entries), line + o)
+# ------------------------------------------------------------------ one figure per project: a drawing of the idea, and one result
+def figure(big, cap, kind, tag):
+    def f(c, _):
+        W, H = 300, 196; o = f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="12" fill="{c["card"]}" stroke="{c["line"]}"/>'
+        if kind == "claim":                              # a quote in the letter is matched to the exact words of the policy
+            for x, hit, rows in ((22, 2, (78, 92, 84, 60)), (178, 1, (88, 70, 92, 80))):
+                o += f'<rect x="{x}" y="20" width="102" height="82" rx="6" fill="none" stroke="{c["edge"]}"/>'
+                for i, w in enumerate(rows):
+                    y = 34 + i * 16; on = i == hit
+                    o += f'<rect x="{x + 10}" y="{y - (3 if on else 0)}" width="{min(w, 82)}" height="{11 if on else 5}" rx="2.5" fill="{c["amber"] if on else c["edge"]}"/>'
+            o += stroke("M116 68.500C146 68.500 148 52.500 176 52.500".replace("500", "5"), c["amber"], 1.6) + f'<circle cx="150" cy="60.5" r="9" fill="{c["card"]}" stroke="{c["amber"]}" stroke-width="1.6"/>' + stroke("M146 60.500l3 3 5.500-6".replace("500", "5"), c["amber"], 1.8)
+        elif kind == "cric":                             # 335 dots, one for each player, laid out as the field
+            for i in range(335):
+                q = (i + .5) / 335; a_ = i * 2.399963; x, y = 150 + 122 * q ** .5 * math.cos(a_), 62 + 45 * q ** .5 * math.sin(a_)
+                o += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="1.9" fill="{c["amber"] if q < .09 else c["blue"] if q < .5 else c["violet"]}"/>'
+        else:                                            # a pulse, and the stretch where the app declines to answer
+            pts = lambda a, b: " ".join(f"{x},{62 - 34 * (math.exp(-((((x - 22) % 42) - 14) / 5) ** 2) + .38 * math.exp(-((((x - 22) % 42) - 27) / 5) ** 2)) + 14:.1f}" for x in range(a, b + 1, 2))
+            o += "".join(f'<polyline points="{pts(a, b)}" fill="none" stroke="{c["blue"]}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>' for a, b in ((22, 148), (212, 278)))
+            o += f'<rect x="152" y="26" width="56" height="66" rx="6" fill="none" stroke="{c["amber"]}" stroke-width="1.4" stroke-dasharray="3 4"/>' + f'<text x="180" y="63" font-size="12" fill="{c["amber"]}" text-anchor="middle">withheld</text>'
+        o += f'<path fill="{c["ink"]}" d="{H6.d(big, 22, 146, 26, -.01)}"/>' + T(22, 165, cap[0], 12.5, c["body"]) + T(22, 181, cap[1], 12.5, c["body"])
+        return svg(W, H + 10, tag, o)                     # clear strip below, so text keeps its distance on phones
     return f
-EXP = [("May to Jul 2026", "AI/ML Intern", "Kenmark ITan Solutions", ["Built and deployed several AI-powered applications using current AI and machine learning tools.", "Used Next.js to turn them into complete web products."], [("ai", "AI and ML"), ("llm", "AI tools"), ("nextdotjs", "Next.js")]),
-       ("Jul to Aug 2022", "UI/UX Design Intern", "NSMEDIA Solutions", ["Designed layouts and interface mockups from real client requirements.", "Supported user research, wireframes and prototypes, then refined them from feedback."], [("figma", "Figma"), ("adobephotoshop", "Photoshop"), ("wire", "Wireframing")])]
-EDU = [("2024 to 2028", "Integrated MBA + B.Tech, Computer Engineering", "NMIMS University, Mumbai", [], []), ("2020 to 2023", "Diploma in Computer Engineering", "Mumbai University", [], [])]
-save("experience", rail(EXP, "Professional experience.")); save("education", rail(EDU, "Education."))
+FIG = {"claimdost": figure("46 of 60", ("real awards: a same-ground decision", "found in the top five results"), "claim", "A quote in a rejection letter matched to the policy wording. Result: 46 of 60 real awards had a same-ground decision in the top five results."),
+       "cricera": figure("335 careers", ("across five formats,", "in 37 PostgreSQL tables"), "cric", "335 dots, one per player, arranged as a cricket field. 335 careers across five formats in 37 PostgreSQL tables."),
+       "vitalens": figure("1.67 to 0.37 BPM", ("average error, simulated signals only;", "84% of readings answered"), "pulse", "A pulse wave with one unreliable stretch withheld. Average error fell from 1.67 to 0.37 BPM on simulated signals, answering 84% of readings.")}
+for k, f in FIG.items():
+    for c, tail in ((DARK, ""), (LIGHT, "-light")): (OUT / f"p-{k}{tail}.svg").write_text(f(c, 0), encoding="utf-8", newline="\n")
+
+save("pill-demo", pill("Live demo", "demo"))

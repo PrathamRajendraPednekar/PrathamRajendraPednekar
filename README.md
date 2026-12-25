@@ -5,7 +5,7 @@
 </picture>
 
 <div align="center">
-<a href="#about-me"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./profile/panels/identity-mobile-light.svg"><source media="(max-width: 600px)" srcset="./profile/panels/identity-mobile.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/panels/identity-light.svg"><img src="./profile/panels/identity.svg" alt="Where Curiosity Meets Intelligence and Imagination Becomes Reality. AI and Machine Learning, Data Science, Software Engineering." width="100%"></picture></a>
+<a href="#about-me"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./profile/panels/identity-mobile-light.svg"><source media="(max-width: 600px)" srcset="./profile/panels/identity-mobile.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/panels/identity-light.svg"><img src="./profile/panels/identity.svg" alt="Where Curiosity Inspires Ideas and Intelligence Brings Them to Life. AI and Machine Learning, Data Science, Software Engineering." width="100%"></picture></a>
 </div>
 
 <p align="center">
@@ -22,9 +22,75 @@ I'm a Computer Engineering student in the integrated MBA Tech programme at **NMI
 
 <a href="#about-me"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./profile/panels/glance-mobile-light.svg"><source media="(max-width: 600px)" srcset="./profile/panels/glance-mobile.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/panels/glance-light.svg"><img src="./profile/panels/glance.svg" alt="At a glance. Education: MBA Tech in Computer Engineering, NMIMS Mumbai, 2024 to 2028. What I build: AI assistants, analytics tools and the web apps around them. Exploring: Retrieval-augmented generation, and better ways to test what a model says. In development: Beyond Myself, my portfolio, growing into an interactive 3D experience. Business side: Turning forecasts into budget and planning decisions. Problems I enjoy: Messy data, a real decision, and an answer someone can check." width="100%"></picture></a>
 
+<h2><img src="./profile/panels/h-projects.svg" width="22" height="22" align="center" alt="">&nbsp; Featured projects</h2>
+
+<h3>ClaimDost</h3>
+
+<a href="https://claimdost-web.vercel.app"><picture><source media="(prefers-color-scheme: light)" srcset="./profile/panels/p-claimdost-light.svg"><img src="./profile/panels/p-claimdost.svg" width="300" align="right" alt="A quote in a rejection letter matched to the policy wording. 46 of 60 real awards had a same-ground decision in the top five results."></picture></a>
+
+**Checks a rejected health-insurance claim against the policy itself, in English, Hindi and Marathi.**
+
+**Problem:** Rejection letters cite policy clauses that are hard to check without expert help.
+
+**What I built:** The whole product, as its only contributor: hybrid search over policies, regulations and Ombudsman awards, a rules engine that decides the verdict, and a checker that drops any claim whose quote is not found in the source.
+
+**Result:** On 60 real Ombudsman awards, search found a same-ground decision in the top five for 46. Sorting those awards by rejection reason is still weak, at 30 of 60.
+
+`Python` `FastAPI` `PostgreSQL + pgvector` `Next.js` `TypeScript`
+
+<a href="https://claimdost-web.vercel.app"><picture><source media="(prefers-color-scheme: light)" srcset="./profile/panels/pill-demo-light.svg"><img src="./profile/panels/pill-demo.svg" alt="ClaimDost live demo"></picture></a><br clear="both">
+
+<h3>CricEra</h3>
+
+<a href="https://cricera.vercel.app"><picture><source media="(prefers-color-scheme: light)" srcset="./profile/panels/p-cricera-light.svg"><img src="./profile/panels/p-cricera.svg" width="300" align="right" alt="335 dots, one per player, arranged as a cricket field. 335 careers across five formats in 37 PostgreSQL tables."></picture></a>
+
+**Cricket analytics for 335 players, where every number says how far it can be trusted.**
+
+**Problem:** Career records and ball-by-ball data come from different sources, cover different matches and often disagree.
+
+**What I built:** The full platform, as its only contributor: a Python pipeline that reconciles Cricsheet and Wikipedia data, the PostgreSQL schema, a published rating formula, and the interface for search, charts and head-to-heads.
+
+**Result:** 335 careers across five formats in 37 tables, with tests that check the database against its source files. Ratings are my own model, not official rankings.
+
+`Python` `PostgreSQL` `Next.js` `TypeScript` `Drizzle ORM`
+
+<a href="https://cricera.vercel.app"><picture><source media="(prefers-color-scheme: light)" srcset="./profile/panels/pill-demo-light.svg"><img src="./profile/panels/pill-demo.svg" alt="CricEra live demo"></picture></a><br clear="both">
+
+<h3>VitaLens</h3>
+
+<a href="https://vitalens-sandy.vercel.app"><picture><source media="(prefers-color-scheme: light)" srcset="./profile/panels/p-vitalens-light.svg"><img src="./profile/panels/p-vitalens.svg" width="300" align="right" alt="A pulse wave with one unreliable stretch withheld. Average error fell from 1.67 to 0.37 BPM on simulated signals."></picture></a>
+
+**Estimates a pulse from webcam video inside the browser, and declines to answer when the signal is poor.**
+
+**Problem:** Webcam pulse tools tend to show a confident number even when movement or light has spoiled the reading.
+
+**What I built, with a collaborator:** harshpawar1456 wrote the first full version. I moved it to on-device processing with vitallens.js, then added the quality checks, a four-algorithm benchmark, the current interface and the deployment.
+
+**Result:** On simulated signals, the quality checks cut average error from 1.67 to 0.37 BPM while answering 84% of readings. It has not been tested on people and is not a medical device.
+
+`Python` `NumPy` `SciPy` `React` `TensorFlow.js`
+
+<a href="https://vitalens-sandy.vercel.app"><picture><source media="(prefers-color-scheme: light)" srcset="./profile/panels/pill-demo-light.svg"><img src="./profile/panels/pill-demo.svg" alt="VitaLens live demo"></picture></a><br clear="both">
+
+<sub>The source code for all three is private. Claude Code was used as an AI assistant, as credited in the commits.</sub>
+
 <h2><img src="./profile/panels/h-skills.svg" width="22" height="22" align="center" alt="">&nbsp; Technical expertise</h2>
 
-<a href="#technical-expertise"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./profile/panels/skills-mobile-light.svg"><source media="(max-width: 600px)" srcset="./profile/panels/skills-mobile.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/panels/skills-light.svg"><img src="./profile/panels/skills.svg" alt="Technical expertise. Programming and databases: Python for applications, automation and data processing. SQL and PostgreSQL for the storage underneath, up to a 37-table schema. Tools: Python, SQL, PostgreSQL. Machine learning: Regression and classification models, chosen by cross-validation and tested on held-out data against a simple baseline. Tools: scikit-learn, TensorFlow, PyTorch, Keras. Generative AI and NLP: Assistants that search first and answer second, with citations checked against the source. Sentiment classifiers for reviews. Tools: LLMs, RAG, Vector search, Hugging Face. Computer vision: Live camera work: face recognition, hand gestures, and reading a pulse from small colour changes in webcam video. Tools: OpenCV, NumPy, SciPy. Data science and analytics: Cleaning and exploring raw data, separating real patterns from chance, and turning them into forecasts. Tools: pandas, NumPy, SciPy, scikit-learn. Business intelligence: Dashboards people can question, such as how a different budget split would change the sales forecast. Tools: Power BI, Tableau, Excel, Matplotlib, Seaborn, Plotly. Software development: Taking a model out of the notebook: the API, the interface, the database and the deployment that let someone else use it. Tools: FastAPI, React, Next.js, HTML, CSS, Streamlit, Git, GitHub, Jupyter, Colab." width="100%"></picture></a>
+<img src="./profile/panels/s-genai.svg" width="18" height="18" align="center" alt="">&nbsp; **Generative AI and retrieval**<br>
+Assistants that search first, answer with sources, and hold back what they cannot verify.<br>
+`RAG` `pgvector` `Hugging Face` `LLM APIs`
+
+<img src="./profile/panels/s-ml.svg" width="18" height="18" align="center" alt="">&nbsp; **Machine learning and computer vision**<br>
+Models judged on held-out data against a simple baseline, and signals read from live video.<br>
+`scikit-learn` `PyTorch` `NumPy` `SciPy` `OpenCV`
+
+<img src="./profile/panels/s-data.svg" width="18" height="18" align="center" alt="">&nbsp; **Data and analytics**<br>
+Pipelines, relational schemas of up to 37 tables, and dashboards that support a decision.<br>
+`SQL` `PostgreSQL` `pandas` `Power BI`
+
+<img src="./profile/panels/s-code.svg" width="18" height="18" align="center" alt="">&nbsp; **Software engineering**<br>
+The API, interface and deployment that take a model out of the notebook.<br>
+`Python` `TypeScript` `FastAPI` `React` `Next.js` `Git`
 
 <h2><img src="./profile/panels/h-interests.svg" width="22" height="22" align="center" alt="">&nbsp; Areas of interest</h2>
 
@@ -32,11 +98,27 @@ I'm a Computer Engineering student in the integrated MBA Tech programme at **NMI
 
 <h2><img src="./profile/panels/h-work.svg" width="22" height="22" align="center" alt="">&nbsp; Professional experience</h2>
 
-<a href="#professional-experience"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./profile/panels/experience-mobile-light.svg"><source media="(max-width: 600px)" srcset="./profile/panels/experience-mobile.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/panels/experience-light.svg"><img src="./profile/panels/experience.svg" alt="Professional experience. AI/ML Intern, Kenmark ITan Solutions, May to Jul 2026. Built and deployed several AI-powered applications using current AI and machine learning tools. Used Next.js to turn them into complete web products. Skills: AI and ML, AI tools, Next.js. UI/UX Design Intern, NSMEDIA Solutions, Jul to Aug 2022. Designed layouts and interface mockups from real client requirements. Supported user research, wireframes and prototypes, then refined them from feedback. Skills: Figma, Photoshop, Wireframing." width="100%"></picture></a>
+**AI/ML Intern** · Kenmark ITan Solutions, Mumbai<br>
+<sub>May to July 2026</sub>
+
+- Built a **top-clients dashboard** with revenue breakdown charts for a Next.js ERP system.
+- Added **search across every visible column** to its data tables, and kept sorting, search and page position in place as users moved around.
+- Fixed page-load (hydration) errors and an **endless query loop**.
+- Worked on **five client websites**, including moving one from Angular to Next.js.
+- Used AI and machine learning tools to add AI features to Next.js applications.
+
+**UI/UX Design Intern** · NSMEDIA Solutions<br>
+<sub>July to August 2022</sub>
+
+- Designed layouts and interface mockups in **Figma** and **Photoshop** from real client requirements, then refined them from team feedback.
 
 <h2><img src="./profile/panels/h-education.svg" width="22" height="22" align="center" alt="">&nbsp; Education</h2>
 
-<a href="#education"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./profile/panels/education-mobile-light.svg"><source media="(max-width: 600px)" srcset="./profile/panels/education-mobile.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/panels/education-light.svg"><img src="./profile/panels/education.svg" alt="Education. Integrated MBA + B.Tech, Computer Engineering, NMIMS University, Mumbai, 2024 to 2028.  Diploma in Computer Engineering, Mumbai University, 2020 to 2023. " width="100%"></picture></a>
+**Integrated MBA + B.Tech, Computer Engineering** · NMIMS University, Mumbai<br>
+<sub>2024 to 2028</sub>
+
+**Diploma in Computer Engineering** · Mumbai University<br>
+<sub>2020 to 2023</sub>
 
 <h2><img src="./profile/panels/h-certs.svg" width="22" height="22" align="center" alt="">&nbsp; Certifications and achievements</h2>
 
