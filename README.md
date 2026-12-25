@@ -4,7 +4,7 @@
   <img src="./header/noise-to-name.webp" width="100%" alt="Pratham Pednekar. Scattered particles assemble into Pratham standing with arms outstretched as explosions roll across the mountains behind, then break apart and settle into the name.">
 </picture>
 
-<br>
+<br><br>
 
 <p align="center">
 <a href="https://www.linkedin.com/in/pratham-pednekar-1881822b5/"><img src="./profile/icons/btn-linkedin.svg" width="148" height="42" alt="LinkedIn"></a>
@@ -60,7 +60,7 @@ I'm most drawn to **generative AI that can show its sources**: large language mo
 
 <table>
 <tr>
-<td width="118" valign="top"><b>May 2026</b><br>to Jul 2026</td>
+<td width="118" valign="top"><b>May 2026</b><br>to&nbsp;Jul&nbsp;2026</td>
 <td><b>AI/ML Intern</b><br>Kenmark ITan Solutions
 <ul>
 <li>Built and deployed several AI-powered applications using current AI and machine learning tools and frameworks.</li>
@@ -69,7 +69,7 @@ I'm most drawn to **generative AI that can show its sources**: large language mo
 <picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./profile/icons/tech-kenmark-mobile-light.svg"><source media="(max-width: 600px)" srcset="./profile/icons/tech-kenmark-mobile.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/icons/tech-kenmark-light.svg"><img src="./profile/icons/tech-kenmark.svg" alt="AI and ML, Next.js, AI tools"></picture></td>
 </tr>
 <tr>
-<td width="118" valign="top"><b>Jul 2022</b><br>to Aug 2022</td>
+<td width="118" valign="top"><b>Jul 2022</b><br>to&nbsp;Aug&nbsp;2022</td>
 <td><b>UI/UX Design Intern</b><br>NSMEDIA Solutions
 <ul>
 <li>Assisted with user research to improve digital product interfaces.</li>
@@ -83,11 +83,11 @@ I'm most drawn to **generative AI that can show its sources**: large language mo
 
 <table>
 <tr>
-<td width="118" valign="top"><b>2024</b><br>to 2028</td>
+<td width="118" valign="top"><b>2024</b><br>to&nbsp;2028</td>
 <td width="733"><b>Integrated MBA + B.Tech, Computer Engineering</b><br>NMIMS University, Mumbai</td>
 </tr>
 <tr>
-<td width="118" valign="top"><b>2020</b><br>to 2023</td>
+<td width="118" valign="top"><b>2020</b><br>to&nbsp;2023</td>
 <td width="733"><b>Diploma in Computer Engineering</b><br>Mumbai University</td>
 </tr>
 </table>

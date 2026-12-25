@@ -36,12 +36,13 @@ STRIPS = dict(
     software=[("fastapi", "FastAPI"), ("react", "React"), ("nextdotjs", "Next.js"), ("html5", "HTML, CSS"), ("streamlit", "Streamlit"), ("git", "Git"), ("github", "GitHub"), ("jupyter", "Jupyter"), ("googlecolab", "Colab")],
     kenmark=[("ml-dot", "AI and ML"), ("nextdotjs", "Next.js"), ("llm", "AI tools")],
     nsmedia=[("ux", "User research"), ("wire", "Wireframing"), ("proto", "Prototyping")])
-WIDE = {**dict.fromkeys("mwMWGOQ", 12), **dict.fromkeys("iljtfrI.,-", 5)}
-width = lambda t: sum(WIDE.get(ch, 8.3) for ch in t)
+from PIL import ImageFont                          # only this one-off tool needs Pillow
+SEGOE = ImageFont.truetype("segoeui.ttf", 140)
+width = lambda t: SEGOE.getlength(t) / 10 * 1.05   # a little air for wider system fonts
 
 
 def strip(items, ink, mobile):
-    limit, gap, x, y, o, far = 208 if mobile else 716, 14 if mobile else 20, 0, 0, "", 0
+    limit, gap, x, y, o, far = 208 if mobile else 740, 14 if mobile else 18, 0, 0, "", 0
     for n, label in items:
         w = 21 + width(label)
         if x and x + w > limit:

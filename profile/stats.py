@@ -92,7 +92,7 @@ def activity(s, c, m):
     x0, x1, base, top = p, (W - p if m else 560), 190, 66; step = (x1 - x0) / 53; mx = max(max(n for _, n in s["weeks"]), 1); prev = None
     peak = max(range(53), key=lambda i: s["weeks"][i][1])
     for i, (d, n) in enumerate(s["weeks"]):
-        h = max((n / mx) ** .5 * (base - top), 2.5); x = x0 + i * step
+        h = max(n / mx * (base - top), 2.5); x = x0 + i * step
         o += f'<rect x="{x:.1f}" y="{base - h:.1f}" width="{step * .68:.1f}" height="{h:.1f}" rx="1.5" fill="{c["blue"] if n else c["off"]}"/>'
         mid = d + dt.timedelta(6)
         if mid.month != prev and i < 51:
