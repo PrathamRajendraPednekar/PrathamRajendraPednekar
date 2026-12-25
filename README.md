@@ -1,145 +1,162 @@
-# Hi, I'm Pratham 👋 👨🏽‍💻
-<p align="center">
-  <img src="https://github.com/PrathamRajendraPednekar/PrathamRajendraPednekar/blob/main/Pratham%20Pednekar.png" 
-       alt="Pratham Pednekar Banner" 
-       width="1000"/>
-</p>
+<!--
+  You read source. Good.
+  The dark world in the banner is yesterday. The curve under my name is what it does to the light:
+  a real transit light curve, limb darkening included, computed in transit/tools/scenes.py.
+  There is also a black hole on this page. It is not in the code. Keep scrolling.
+-->
 
-<h3 align="center">I ❤️ AI & Machine Learning</h3>
+<picture>
+  <source media="(max-width: 600px)" srcset="./transit/assets/hero-mobile.svg">
+  <img src="./transit/assets/hero.svg" width="100%" alt="Pratham Pednekar. Noise into signal. Signal into software. A dark world crosses the face of the Sun while its light curve is recorded.">
+</picture>
 
-<p align="center">
-  Curious Student Exploring Theory, Innovation, and Real-World Applications of Intelligent Systems
-</p>
+I'm Pratham, an MBA Tech student at NMIMS Mumbai working across AI, machine learning, data science and software. I like the whole distance: from messy data, to a model that knows its limits, to something a person can actually use.
 
-<!-- <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=PrathamRajendraPednekar&label=Profile%20Views&color=0e75b6&style=flat" />
-  <img src="https://img.shields.io/github/stars/PrathamRajendraPednekar?label=Stars&style=flat&color=yellow" />
-</p> -->
+**[LinkedIn](https://www.linkedin.com/in/pratham-pednekar-1881822b5)** &nbsp;·&nbsp; **[YouTube](https://www.youtube.com/@PrathamPednekar)** &nbsp;·&nbsp; **[Email](mailto:prathampednekar1975@gmail.com)**
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/pratham-pednekar-1881822b5" target="_blank"><img src=".github/social/linkedin.svg" width="120" height="32" alt="LinkedIn" /></a>&nbsp;&nbsp;
-  <a href="https://www.youtube.com/@PrathamPednekar" target="_blank"><img src=".github/social/youtube.svg" width="120" height="32" alt="YouTube" /></a>&nbsp;&nbsp;
-  <a href="mailto:prathampednekar1975@gmail.com"><img src=".github/social/gmail.svg" width="105" height="32" alt="Gmail" /></a>&nbsp;&nbsp;
-  <a href="https://discord.gg/796381565721772032" target="_blank"><img src=".github/social/discord.svg" width="120" height="32" alt="Discord" /></a>&nbsp;&nbsp;
-  <a href="https://my-website-7195.onrender.com/" target="_blank"><img src=".github/social/portfolio.svg" width="130" height="32" alt="Portfolio" /></a>
-</p>
+<br>
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./transit/assets/jupiter-still.webp">
+  <img src="./transit/assets/jupiter.webp" width="100%" alt="Jupiter turning once while five moons orbit it, their shadows crossing the clouds.">
+</picture>
 
+## Five moons, five projects
 
----
+<a href="https://claimdost-web.vercel.app">
+<picture>
+  <source media="(max-width: 600px)" srcset="./transit/assets/claimdost-mobile.svg">
+  <img src="./transit/assets/claimdost.svg" width="100%" alt="ClaimDost: one finding is traced to an exact policy quote and kept; another finds no quote and is dropped.">
+</picture>
+</a>
 
-### 🎯 Field of Interests
-Artificial Intelligence, Machine Learning, Data Science, Generativ AI, 
-Computer Vision, NLP,  Data Analytics, Human–Computer Interaction  
+**ClaimDost** helps people in India understand a rejected health insurance claim and prepare an appeal, in English, Hindi and Marathi. It searches the policy, and drops any finding it cannot tie to a verified citation.<br>
+<sub>FastAPI, Next.js, PostgreSQL with pgvector, RAG</sub><br>
+**[Open the live demo](https://claimdost-web.vercel.app)**
 
----
+<br>
 
-## 🛠️ Skills
+<a href="https://vitalens-sandy.vercel.app">
+<picture>
+  <source media="(max-width: 600px)" srcset="./transit/assets/vitalens-mobile.svg">
+  <img src="./transit/assets/vitalens.svg" width="100%" alt="VitaLens: a pulse is recovered from camera colour, then withheld when the signal is too noisy.">
+</picture>
+</a>
 
-**Programming & Databases:**  
-Python, SQL  
+**VitaLens** estimates pulse from tiny colour changes in a webcam image, and rejects readings it does not trust. It is a research project tested on synthetic signals, not a medical device.<br>
+<sub>Python, SciPy, React, WebGL, Pyodide. Built with <b>harshpawar1456</b>, who wrote the original project and its first full implementation; I extended it.</sub><br>
+**[Open the live demo](https://vitalens-sandy.vercel.app)**
 
-**AI / ML / NLP / CV:**  
-Pandas, NumPy, Scikit-learn, TensorFlow, PyTorch, Keras,  
-Hugging Face, OpenCV  
+<br>
 
-**Data Analysis & Visualization:**  
-Power BI, Tableau, MS Excel, Matplotlib, Seaborn, Plotly  
+<a href="https://github.com/PrathamRajendraPednekar/David-AI">
+<picture>
+  <source media="(max-width: 600px)" srcset="./transit/assets/david-mobile.svg">
+  <img src="./transit/assets/david.svg" width="100%" alt="David AI: an action holds in orbit until the exact action is approved, then runs once.">
+</picture>
+</a>
 
-**Tools & Technologies:**  
-Git, GitHub, Google Colab, Jupyter Notebook, HTML/CSS  
+**David AI** is a Windows assistant that listens, reads your documents and carries out tasks. Sending, deleting and overwriting always wait for your approval, and if the details change it asks again.<br>
+<sub>Python, PyQt5, Groq with Gemini fallback, local RAG</sub><br>
+**[Read the code](https://github.com/PrathamRajendraPednekar/David-AI)**
 
-**Soft Skills:**  
-Problem Solving, Communication, Teamwork, Leadership,  
-Critical Thinking, Data-Driven Decision Making  
+<br>
 
----
+<a href="https://marketing-intelligence-simulator.vercel.app">
+<picture>
+  <source media="(max-width: 600px)" srcset="./transit/assets/marketing-mobile.svg">
+  <img src="./transit/assets/marketing.svg" width="100%" alt="Marketing Intelligence: the same budget split differently across TV, radio and newspaper changes forecast sales over 200 real data points.">
+</picture>
+</a>
 
-## 👔 Experience
+**Marketing Intelligence Platform** shows where an advertising budget went, forecasts sales for a new one, and compares ways to split it. The model was chosen by cross-validation and checked on 40 campaigns it had never seen.<br>
+<sub>scikit-learn, SQL, Streamlit, Plotly, Power BI</sub><br>
+**[Open the live demo](https://marketing-intelligence-simulator.vercel.app)** &nbsp;·&nbsp; **[Read the code](https://github.com/PrathamRajendraPednekar/Advertising-Sales-Prediction-using-Linear-Regression)**
 
-- **AI/ML Intern** | **KENMARK ITAN Solutions** (*May 2026 — Jul 2026*)  
-  *AI/ML, Next.js, AI Tools*  
-  Gained hands-on experience building intelligent applications using modern AI/ML tools and frameworks during the internship. Successfully developed and deployed multiple AI-powered projects while leveraging Next.js for scalable, production-ready web solutions.
+<br>
 
-- **UI/UX Design Intern** | **NSMEDIA Solutions** (*Jul 2022 — Aug 2022*)  
-  *UI/UX, Design Thinking*  
-  Assisted in user research, wireframing, and interactive prototyping to improve digital product interfaces.
+<a href="https://cricera.vercel.app">
+<picture>
+  <source media="(max-width: 600px)" srcset="./transit/assets/cricera-mobile.svg">
+  <img src="./transit/assets/cricera.svg" width="100%" alt="CricEra: 335 dots, one for each published player, settle into five format rings around a cricket pitch.">
+</picture>
+</a>
 
----
+**CricEra** turns 335 cricket careers into scouting reports you can search, re-rate by format and compare. A data pipeline feeds PostgreSQL, and every player photograph is credited.<br>
+<sub>Next.js, PostgreSQL, Python</sub><br>
+**[Open the live demo](https://cricera.vercel.app)**
 
-## 🎓 Education
+<br>
 
-**Integrated MBA + B.Tech (Computer Engineering)**  
-NMIMS University (2024 — 2028)  
+<picture>
+  <source media="(max-width: 600px)" srcset="./transit/assets/saturn-mobile.svg">
+  <img src="./transit/assets/saturn.svg" width="100%" alt="Saturn, each ring a kind of work: D analysis and BI, C machine learning, B generative AI, A software, F business judgement.">
+</picture>
 
-**Diploma in Computer Engineering**  
-Mumbai University (2020 — 2023)  
+| Ring | Work | Tools and skills |
+| :-: | :-- | :-- |
+| **D** | Analysis and BI | SQL, Pandas, NumPy, Power BI, Tableau, Excel, Matplotlib, Seaborn, Plotly |
+| **C** | Machine learning | Python, scikit-learn, TensorFlow, Keras, PyTorch, OpenCV, NLP |
+| **B** | Generative AI | Hugging Face, RAG, LLM routing, prompt engineering |
+| **A** | Software | FastAPI, Next.js, React, HTML/CSS, Git, GitHub, Jupyter, Google Colab |
+| **F** | Business judgement | Data-driven decisions, critical thinking, communication, teamwork, leadership |
 
----
+<br>
 
-## 🐾 Projects
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./transit/assets/light-mobile-day.svg">
+  <source media="(max-width: 600px)" srcset="./transit/assets/light-mobile.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./transit/assets/light-day.svg">
+  <img src="./transit/assets/light.svg" width="100%" alt="My public GitHub contributions by week: the last 52 weeks drawn as light, the 52 weeks before drawn as the shadow behind them.">
+</picture>
 
-- **CityShelf**  
-  Premium, dark-themed local business directory designed to discover, save, and explore local shops and services, featuring interactive Leaflet maps, SQLite/Prisma DB, NextAuth-backed authentication, and Framer Motion transitions.
+<sub>The bright line is this year. The dark shape behind it is the year before: the only competitor on the chart. Redrawn daily by a GitHub Action.</sub>
 
-- **SafeHomeCam**  
-  AI-based home surveillance system using computer vision and motion detection for real-time security monitoring.
+## The record
 
-- **Hotel Review Sentiment Analysis**  
-  NLP-based system to classify hotel reviews using text preprocessing and machine learning techniques.
+**AI/ML Intern, Kenmark ITan Solutions** · May to July 2026<br>
+Built and deployed AI-powered applications, with Next.js front ends.
 
-- **David AI**  
-  AI-powered virtual assistant focused on task automation, conversational flow, and user interaction.  
+**UI/UX Design Intern, NSMEDIA Solutions** · July to August 2022<br>
+User research, wireframes and interactive prototypes.
 
----
+**MBA Tech (Integrated B.Tech and MBA), Computer Engineering, NMIMS** · 2024 to 2028<br>
+**Diploma in Computer Engineering, Mumbai University** · 2020 to 2023
 
-## 🗣 Public Work / Presentations
-- Academic project demonstrations  
-- AI & ML project explanations during evaluations  
-- Technical walkthroughs of computer vision and NLP systems  
+**Smart India Hackathon 2025** · selected at college level, round 1
 
----
+<details>
+<summary>Certifications and job simulation</summary>
+<br>
 
-## 📜 Certifications & Achievements
-- Smart India Hackathon (SIH) 2025 – Selected at College Level (Round 1)  
-- Generative AI with Large Language Models – Coursera  
-- Data Analyst Certification – ExcelR Solutions  
-- Prompt Engineering for Everyone – IBM Cognitive Class  
-- Cybersecurity Job Simulation – JPMorgan Chase (Forage)  
-- Accounting Fundamentals – TCS iON  
+- Generative AI with Large Language Models, Coursera
+- Data Analyst Certification, ExcelR Solutions
+- Prompt Engineering for Everyone, IBM Cognitive Class
+- Accounting Fundamentals, TCS iON
+- Cybersecurity Job Simulation, JPMorgan Chase on Forage
 
----
+</details>
 
-## 💻 Hackathons & Activities
-- Smart India Hackathon 2025 (College-level selection)  
-- Technical workshops and AI/ML seminars  
+<details>
+<summary>Do not open. Local gravity is unreliable.</summary>
+<br>
 
----
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./transit/assets/blackhole-still.webp">
+  <img src="./transit/assets/blackhole.webp" width="100%" alt="A black hole. Its accretion disc is bent over and under the shadow by gravity, brighter on the side turning toward you.">
+</picture>
 
-## 🏆 Achievements
-- Built multiple end-to-end AI, NLP, and Computer Vision projects  
-- Strong academic and practical foundation in AI & data analytics  
-- Hands-on experience with real-world datasets and intelligent systems  
+You are now slightly younger than everyone who did not click.
 
----
+<sub>Every pixel is a light ray traced through curved spacetime around a non-rotating black hole. The arch above the shadow is the far side of a flat disc: its light is bent over the top to reach you. The left side is brighter because it is moving toward you at a large fraction of the speed of light. <a href="./transit/tools/render_blackhole.py">See how it is made.</a></sub>
 
-## ⭐ GitHub Stats
+</details>
 
-<p align="center">
-  <a href="https://github.com/ryo-ma/github-profile-trophy">
-    <img src="https://github-trophies.devomb.com/?username=PrathamRajendraPednekar&theme=onedark&title=Commits,Experience,Repositories&column=3&row=1&cb=1782753700" width="480" alt="GitHub Profile Trophies" />
-  </a>
-</p>
+<br>
 
-<p align="center">
-  <table>
-    <tr>
-      <td valign="top"><img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=PrathamRajendraPednekar&theme=github_dark&cb=1782753700" height="195" alt="GitHub Stats" /></td>
-      <td valign="top"><img src="https://streak-stats.demolab.com?user=PrathamRajendraPednekar&theme=github_dark&hide_border=true&cache_seconds=1800&cb=1782753700" height="195" alt="GitHub Streak Stats" /></td>
-    </tr>
-  </table>
-</p>
+<picture>
+  <source media="(max-width: 600px)" srcset="./transit/assets/finale-mobile.svg">
+  <img src="./transit/assets/finale.svg" width="100%" alt="My greatest competition is the person I was yesterday. Beyond Myself. The dark world leaves the Sun and full light returns.">
+</picture>
 
-
-
-🚀 **More information on my LinkedIn**
+<sub>Everything here is drawn from code in <a href="./transit">transit</a>. Saturn and Jupiter use textures by <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> (CC BY 4.0).</sub>

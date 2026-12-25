@@ -1,0 +1,38 @@
+name: Yesterday's light
+
+# Redraws the contribution light curve in transit/assets/light*.svg once a day.
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "transit/tools/lightcurve.py"
+      - "transit/tools/kit.py"
+      - ".github/workflows/yesterdays-light.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yesterdays-light-${{ github.ref }}
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draw this year against the last
+        run: python3 transit/tools/lightcurve.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit the drawing if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add transit/assets/light*.svg
+          git diff --cached --quiet && exit 0
+          git commit -m "chore(light): redraw yesterday's light [skip ci]"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push
