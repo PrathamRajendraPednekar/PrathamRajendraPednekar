@@ -4,9 +4,8 @@
   <img src="./header/noise-to-name.webp" width="100%" alt="Pratham Pednekar. Scattered particles assemble into Pratham standing with arms outstretched as explosions roll across the mountains behind, then break apart and settle into the name.">
 </picture>
 
-<br><br>
-
 <p align="center">
+<br>
 <a href="https://www.linkedin.com/in/pratham-pednekar-1881822b5/"><img src="./profile/icons/btn-linkedin.svg" width="148" height="42" alt="LinkedIn"></a>
 <a href="https://www.youtube.com/@PrathamPednekar"><img src="./profile/icons/btn-youtube.svg" width="148" height="42" alt="YouTube"></a>
 <a href="mailto:prathampednekar1975@gmail.com"><img src="./profile/icons/btn-gmail.svg" width="148" height="42" alt="Gmail"></a>
