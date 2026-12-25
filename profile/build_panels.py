@@ -62,12 +62,12 @@ def pill(label, kind):
         z, h = 13.5, 32; w = H6.w(label, z); first = kind == "portfolio"; W = round(12 + 14 + 7 + w + 14 + (13 if first else 0)); ink = c["on"] if first else c["ink"]; dark = c is DARK
         g = f'<rect x=".5" y=".5" width="{W - 1}" height="{h - 1}" rx="15.5" fill="{c["amber"] if first else c["pill"]}" stroke="{c["amber"] if first else c["edge"]}"/>'
         icon = {"linkedin": f'<path fill="{"#6CA8EE" if dark else "#0A66C2"}" d="{mark("linkedin")}"/>', "youtube": f'<path fill="{"#F2736B" if dark else "#D9251C"}" d="{mark("youtube")}"/>',
-                "email": stroke(MAIL, c["violet"], 2.1), "portfolio": stroke("M12 2.800a9.200 9.200 0 1 0 0 18.400 9.200 9.200 0 0 0 0-18.400M3 12h18M12 2.800c4.800 5.200 4.800 13.200 0 18.400M12 2.800c-4.800 5.200-4.800 13.200 0 18.400".replace("00", ""), ink, 2)}[kind]
+                "email": stroke(MAIL, c["violet"], 2.1), "resume": stroke("M6 2.8h8.500l4.500 4.500v14H6zM14 3v5h5M9.500 12.500h5.500M9.500 16.500h5.500".replace("500", "5"), c["blue"], 2.1), "portfolio": stroke("M12 2.800a9.200 9.200 0 1 0 0 18.400 9.200 9.200 0 0 0 0-18.400M3 12h18M12 2.800c4.800 5.200 4.800 13.200 0 18.400M12 2.800c-4.800 5.200-4.800 13.200 0 18.400".replace("00", ""), ink, 2)}[kind]
         g += at(12, 9, .583, icon) + f'<path fill="{ink}" d="{H6.d(label, 33, 20.7, z)}"/>'
         if first: g += stroke(f"M{33 + w + 7:.1f} 19.5l6-6M{33 + w + 8:.1f} 13.5h5v5", ink, 1.6)
         return svg(W, h, label, g)
     return f
-for k, l in (("portfolio", "Portfolio"), ("linkedin", "LinkedIn"), ("youtube", "YouTube"), ("email", "Email")): save(f"pill-{k}", pill(l, k))
+for k, l in (("portfolio", "Portfolio"), ("resume", "Resume"), ("linkedin", "LinkedIn"), ("youtube", "YouTube"), ("email", "Email")): save(f"pill-{k}", pill(l, k))
 save("identity", identity)
 
 # ------------------------------------------------------------------ section icons, one line weight, one ember tone that holds on both themes
